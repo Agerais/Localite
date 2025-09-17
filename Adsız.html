@@ -1,0 +1,203 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="tr"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Yakınımdaki İlanlar&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f3f4f6;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.listing-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.2s, box-shadow 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.listing-card:hover {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateY(-5px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-100 flex items-center justify-center min-h-screen p-4"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white p-6 md:p-10 rounded-xl shadow-2xl w-full max-w-4xl text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-2"&gt;Yakınımdaki İlanlar&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-gray-600 mb-6"&gt;Konumunuza göre size en yakın ev, araba ve iş ilanlarını bulun.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="location-info" class="text-sm text-gray-500 mb-4"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button id="find-button" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>İlanları Göster</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="loading-message" class="hidden mt-4 text-center text-gray-500 font-semibold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Konumunuz alınıyor ve ilanlar yükleniyor...</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Yeni eklenen filtreleme butonları --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="filter-buttons" class="hidden mt-6 flex justify-center space-x-2 md:space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="filter-btn bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-full transition-colors" data-filter="all"&gt;Tüm İlanlar&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="filter-btn bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-full transition-colors" data-filter="homes"&gt;Ev&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="filter-btn bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-full transition-colors" data-filter="cars"&gt;Araba&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="filter-btn bg-gray-200 text-gray-800 font-medium py-2 px-4 rounded-full transition-colors" data-filter="jobs"&gt;İş&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="listings-container" class="mt-8 space-y-12 text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- İlanlar buraya JavaScript ile eklenecek --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const findButton = document.getElementById('find-button');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const loadingMessage = document.getElementById('loading-message');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const locationInfo = document.getElementById('location-info');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const listingsContainer = document.getElementById('listings-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const filterButtonsContainer = document.getElementById('filter-buttons');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// İlanlar için örnek veri</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const mockListings = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>homes: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ title: "Geniş 3+1 Daire", description: "Şehir merkezinde, ferah ve modern daire.", price: "2.500.000 TL", imageUrl: "https://placehold.co/400x250/cccccc/333333?text=Ev" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ title: "Deniz Manzaralı Villa", description: "Özel havuzlu, lüks ve geniş bahçeli villa.", price: "8.750.000 TL", imageUrl: "https://placehold.co/400x250/cccccc/333333?text=Ev" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ title: "Merkezi Konumda Stüdyo", description: "Toplu taşımaya yakın, kullanışlı stüdyo daire.", price: "1.200.000 TL", imageUrl: "https://placehold.co/400x250/cccccc/333333?text=Ev" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>cars: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ title: "2022 Model Sedan", description: "Düşük kilometreli, temiz aile aracı.", price: "850.000 TL", imageUrl: "https://placehold.co/400x250/cccccc/333333?text=Araba" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ title: "Elektrikli SUV", description: "Sıfır emisyonlu, uzun menzilli elektrikli araç.", price: "1.500.000 TL", imageUrl: "https://placehold.co/400x250/cccccc/333333?text=Araba" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ title: "Spor Hatchback", description: "Yüksek performanslı ve sportif tasarım.", price: "680.000 TL", imageUrl: "https://placehold.co/400x250/cccccc/333333?text=Araba" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>],</p>
+<p class="p1"><span class="Apple-converted-space">                </span>jobs: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ title: "Yazılım Geliştirici", description: "Tam zamanlı, deneyimli yazılım uzmanı aranıyor.", price: "Şirket Politikası", imageUrl: "https://placehold.co/400x250/cccccc/333333?text=İş" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ title: "Pazarlama Uzmanı", description: "Sosyal medya ve dijital pazarlama alanında deneyimli.", price: "Şirket Politikası", imageUrl: "https://placehold.co/400x250/cccccc/333333?text=İş" },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ title: "Grafik Tasarımcı", description: "Yaratıcı ve deneyimli grafik tasarımcı aranıyor.", price: "Şirket Politikası", imageUrl: "https://placehold.co/400x250/cccccc/333333?text=İş" }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// İlanları ekrana basan fonksiyon</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const renderListings = (title, listings, container, category) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const section = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>section.className = `listing-section ${category}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let html = `&lt;h2 class="text-2xl font-bold text-gray-800 border-b-2 border-blue-600 pb-2 mb-6"&gt;${title}&lt;/h2&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>html += `&lt;div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>listings.forEach(listing =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>html += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-white rounded-lg shadow-md p-4 listing-card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;img src="${listing.imageUrl}" alt="${listing.title}" class="rounded-lg w-full mb-3 object-cover aspect-[4/3]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;h3 class="font-semibold text-lg text-gray-700"&gt;${listing.title}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p class="text-gray-500 text-sm mt-1"&gt;${listing.description}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="mt-3 font-bold text-blue-600"&gt;${listing.price}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>html += `&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>section.innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>container.appendChild(section);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Filtreleme fonksiyonu</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const filterListings = (filter) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const sections = listingsContainer.querySelectorAll('.listing-section');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sections.forEach(section =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (filter === 'all' || section.classList.contains(filter)) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>section.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>section.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>findButton.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Butonu gizle ve yükleme mesajını göster</p>
+<p class="p1"><span class="Apple-converted-space">                </span>findButton.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>loadingMessage.classList.remove('hidden');</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// listingsContainer içeriğini temizle</p>
+<p class="p1"><span class="Apple-converted-space">                </span>listingsContainer.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (navigator.geolocation) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>navigator.geolocation.getCurrentPosition(</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>(position) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>const lat = position.coords.latitude;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>const lon = position.coords.longitude;</p>
+<p class="p2"><span class="Apple-converted-space">                            </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>locationInfo.textContent = `Konumunuz: Enlem ${lat.toFixed(4)}, Boylam ${lon.toFixed(4)}`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>// 2 saniye gecikme ile verileri yükle</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>loadingMessage.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>filterButtonsContainer.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>renderListings("Yakınımdaki Ev İlanları", mockListings.homes, listingsContainer, 'homes');</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>renderListings("Yakınımdaki Araba İlanları", mockListings.cars, listingsContainer, 'cars');</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>renderListings("Yakınımdaki İş İlanları", mockListings.jobs, listingsContainer, 'jobs');</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}, 2000);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>(error) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>loadingMessage.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>findButton.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>let errorMessage = 'Konum bilgisi alınamadı.';</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>switch (error.code) {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>case error.PERMISSION_DENIED:</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>errorMessage += " Konum izni vermeniz gerekiyor.";</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>case error.POSITION_UNAVAILABLE:</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>errorMessage += " Konum bilgisi mevcut değil.";</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>case error.TIMEOUT:</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>errorMessage += " Konum alımı zaman aşımına uğradı.";</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>default:</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>errorMessage += " Bilinmeyen bir hata oluştu.";</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>locationInfo.textContent = errorMessage;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>loadingMessage.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>locationInfo.textContent = "Tarayıcınız konum bilgisini desteklemiyor.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Filtreleme butonlarına tıklama olayını ekle</p>
+<p class="p1"><span class="Apple-converted-space">            </span>filterButtonsContainer.addEventListener('click', (event) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (event.target.classList.contains('filter-btn')) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const filter = event.target.dataset.filter;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>filterListings(filter);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Aktif butonu vurgula</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.querySelectorAll('.filter-btn').forEach(btn =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>btn.classList.remove('bg-blue-600', 'text-white');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>btn.classList.add('bg-gray-200', 'text-gray-800');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>event.target.classList.remove('bg-gray-200', 'text-gray-800');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>event.target.classList.add('bg-blue-600', 'text-white');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
